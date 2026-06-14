@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ИЗМЕНЕН ЗАГОЛОВОК ВКЛАДКИ -->
+    <title>PIZZA TOWER OVR-TRE-PT</title>
+    <style>
+        /* Импортируем стильный футуристичный шрифт */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #050508;
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 128, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(79, 172, 254, 0.03) 0%, transparent 60%);
+        }
+
+        .cyber-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(5, 5, 8, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.3));
+        }
+
+        .tagline {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #ff007f;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(255, 0, 127, 0.05);
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 85vh;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 68px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #ff007f, #7f00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            font-size: 76px;
+            filter: drop-shadow(0 0 30px rgba(255, 0, 127, 0.4));
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin-bottom: 45px;
+            line-height: 1.6;
+        }
+
+        .btn-cyber {
+            position: relative;
+            display: inline-block;
+            padding: 20px 45px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #000;
+            background: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-cyber:hover {
+            transform: translateY(-4px);
+            background: #00f2fe;
+            color: #000;
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.5);
+        }
+
+        .features {
+            padding: 120px 10%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 70px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 45px 35px;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .keys-box {
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .key-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .key-tag {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px 28px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 14px;
+            transition: all 0.3s;
+        }
+
+        .key-tag:hover {
+            background: rgba(0, 242, 254, 0.05);
+            border-color: #00f2fe;
+            color: #00f2fe;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 13px;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            font-family: 'Orbitron', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-bg"></div>
+
+    <header>
+        <div class="logo">OVERLAY</div>
+        <div class="tagline">Pizza Tower Edition</div>
+    </header>
+
+    <section class="hero">
+        <h1>ЭСТЕТИКА ВВОДА<span>INPUT TRACKER</span></h1>
+        <p>Минималистичный игровой трекер нажатий. Преврати контроль кнопок в красивое визуальное сопровождение для своих стримов и рекордов.</p>
+        
+        <!-- ССЫЛКА НА ТВОЙ ФАЙЛ -->
+        <a href="PT_Performance_Overlay_Stable.7z" class="btn-cyber" download>Получить сборку</a>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Превосходство в деталях</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Киберспортивный отклик</h3>
+                <p>Прямое считывание состояния клавиш гарантирует абсолютную синхронизацию каждого клика с картинкой на экране без задержек.</p>
+            </div>
+            <div class="card">
+                <h3>Чистый визуал</h3>
+                <p>Никакого лишнего мусора, рамок или интерфейса. Оверлей оставляет видимыми только кнопки, идеально вписываясь в экран.</p>
+            </div>
+            <div class="card">
+                <h3>Лёгкая интеграция</h3>
+                <p>Быстрая конфигурация через координатную сетку позволяет идеально расположить панель под любой стиль интерфейса.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="keys-box">
+        <h2 class="section-title">Поддерживаемый макет</h2>
+        <div class="key-wrapper">
+            <div class="key-tag">W</div>
+            <div class="key-tag">A</div>
+            <div class="key-tag">S</div>
+            <div class="key-tag">D</div>
+            <div class="key-tag">SHIFT</div>
+            <div class="key-tag">SPACE</div>
+            <div class="key-tag">C</div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 DESIGNED FOR PIZZA TOWER GAMERS. ALL RIGHTS RESERVED.
+    </footer>
+
+</body>
+</html>
